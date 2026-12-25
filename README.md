@@ -1,122 +1,53 @@
-<div align="center">
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/header-m-dark.svg"><source media="(max-width: 767px)" srcset="assets/header-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="Piyush Nagpal. Chip design and machine learning, with a soft spot for quantum. A silicon wafer with one die per day of the past year."></picture></p>
 
-<img src="./header.svg" alt="Piyush Nagpal: Chip Design, Machine Learning, Embedded Systems" width="100%">
+I study electrical engineering and information technology at TUM in Munich. I want to run models on very small chips, and later design the chips that run them.
 
-<br><br>
+**Open to Werkstudent, HiWi and internship roles in Munich: digital design, embedded ML, AI hardware.**
 
-<a href="https://www.linkedin.com/in/nagpalpiyush/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="https://www.instagram.com/piyush.works"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
-<a href="https://piyushnagpal.vercel.app"><img src="https://img.shields.io/badge/The_Workbench-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Website"></a>
-<a href="mailto:nagpal.2352@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+<p><a href="https://piyushnagpal.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" alt="Website"></picture></a><!--
+--><a href="https://www.linkedin.com/in/nagpalpiyush/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn"></picture></a><!--
+--><a href="https://www.instagram.com/piyush.works"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-instagram-dark.svg"><img src="assets/link-instagram-light.svg" alt="Instagram"></picture></a><!--
+--><a href="mailto:nagpal.2352@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email"></picture></a></p>
 
-</div>
+<p><a href="https://github.com/PiyushPapaya/Cheirograph"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/cheirograph-m-dark.svg"><source media="(max-width: 767px)" srcset="assets/cheirograph-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/cheirograph-dark.svg"><img src="assets/cheirograph-light.svg" alt="Cheirograph: a glove with six motion sensors that streams a live 3D hand over Bluetooth. Sensing and the 3D view work, recognising fingerspelling on the glove is next."></picture></a></p>
 
----
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/models-dark.svg"><img src="assets/models-light.svg" alt="Models I trained. Each scene shows what the model learned from. Oldest first."></picture></p>
 
-I like turning ideas into working systems.
+<p><a href="https://github.com/PiyushPapaya/LinearRegression_StudentAcademicPerformace"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-linear-dark.svg"><img src="assets/ml-linear-light.svg" alt="Linear regression: exam scores"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/LogisticRegression_PimaIndiansDiabates"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-logistic-dark.svg"><img src="assets/ml-logistic-light.svg" alt="Logistic regression: diabetes"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/RandomForestRegressor_HousingPricesDataset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-forest-dark.svg"><img src="assets/ml-forest-light.svg" alt="Random forest: house prices"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/SVM_BreastCancerWisconsin"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-svm-dark.svg"><img src="assets/ml-svm-light.svg" alt="SVM: tumour cells"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/XGBRegressor_MedicalCostPersonalDatasets"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-xgboost-dark.svg"><img src="assets/ml-xgboost-light.svg" alt="XGBoost: medical costs"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/K-Means_MallCustomers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-kmeans-dark.svg"><img src="assets/ml-kmeans-light.svg" alt="K-means: mall customers"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/MLPRegressor_HousingPrices"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-mlp-dark.svg"><img src="assets/ml-mlp-light.svg" alt="Neural network: house prices"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/TimeSeries_CO2Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-co2-dark.svg"><img src="assets/ml-co2-light.svg" alt="Time series: CO2 since 1958"></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/SARIMAX_GBPMacroData"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-sarimax-dark.svg"><img src="assets/ml-sarimax-light.svg" alt="SARIMAX: US macro data"></picture></a><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ml-mario-dark.svg"><img src="assets/ml-mario-light.svg" alt="Mario agent: in progress"></picture></p>
 
-I'm studying Electrical Engineering & Information Technology (B.Sc.) at TUM in Munich. I've been building hardware and software since I was 10. I started with C, moved to Python, and then to machine learning.
+<p><a href="https://github.com/PiyushPapaya/iris"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/iris-dark.svg"><img src="assets/iris-light.svg" alt="Iris: watches whether you stay on task, and lets you control Windows with hands, eyes and lips."></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/TUMHackathon26"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/respec-dark.svg"><img src="assets/respec-light.svg" alt="ReSpec: 3,610 customer comments become a ranked list for the next BMW 5 Series. 24 h hackathon, team."></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/Claude-Usage-Display"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/usage-dark.svg"><img src="assets/usage-light.svg" alt="Claude Usage Display: a desk gadget that shows my token usage and the time until the limit resets."></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/Quantum-Gates-Visualization"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quantum-dark.svg"><img src="assets/quantum-light.svg" alt="Quantum Gates: Grover's search algorithm, made visible on a Bloch sphere in the browser."></picture></a><!--
+--><a href="https://github.com/PiyushPapaya/Chipr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chipr-dark.svg"><img src="assets/chipr-light.svg" alt="Chipr: reads a sensor datasheet and writes the register map and C driver, page by page."></picture></a><!--
+--><a href="https://piyushnagpal.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/workbench-dark.svg"><img src="assets/workbench-light.svg" alt="The Workbench: my portfolio, an electronics desk in 3D that you can walk up to and use."></picture></a></p>
 
-The direction I'm going in: running ML models directly on small chips, and later designing the chips that run them. Digital IC design, computer architecture and AI hardware.
+<p><a href="https://github.com/PiyushPapaya/tt-mac-unit"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/silicon-m-dark.svg"><source media="(max-width: 767px)" srcset="assets/silicon-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/silicon-dark.svg"><img src="assets/silicon-light.svg" alt="Next: my own silicon. A multiply-accumulate unit, the basic cell of AI chips, for Tiny Tapeout. Still on the drawing board."></picture></a></p>
 
-**Open to Werkstudent, HiWi and internship roles in digital design, embedded ML and AI hardware in Munich.**
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/stack-m-dark.svg"><source media="(max-width: 767px)" srcset="assets/stack-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Skills. Machine learning: Python, TensorFlow, scikit-learn. Software: TypeScript, React, Three.js. Firmware: C, C++, Arduino, ESP32, nRF52840. Digital logic: Verilog. Quantum: gates and circuits, still learning."></picture></p>
 
----
+<p><a href="https://github.com/PiyushPapaya?tab=overview"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/commits-m-dark.svg"><source media="(max-width: 767px)" srcset="assets/commits-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/commits-dark.svg"><img src="assets/commits-light.svg" alt="A year of commits: every column is one day, taller means more contributions."></picture></a></p>
 
-## Now
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/background-dark.svg"><img src="assets/background-light.svg" alt="Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x."></picture></p>
 
-**Gestura.** A glove that reads finger movement. Currently getting the gesture model to run on the microcontroller itself.<br>
-**Tiny Tapeout.** Learning Verilog to take my first small digital design to a real chip.<br>
-**The Workbench.** My portfolio, built as an interactive 3D desk.
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-dpg-dark.svg"><img src="assets/award-dpg-light.svg" alt="DPG prize, physics"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-dmv-dark.svg"><img src="assets/award-dmv-light.svg" alt="DMV prize, mathematics"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-gdch-dark.svg"><img src="assets/award-gdch-light.svg" alt="GDCh prize, chemistry"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-porsche-dark.svg"><img src="assets/award-porsche-light.svg" alt="Ferry-Porsche-Preis, award"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-efellows-dark.svg"><img src="assets/award-efellows-light.svg" alt="e-fellows, scholarship"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-abitur-dark.svg"><img src="assets/award-abitur-light.svg" alt="Abitur 1.4, top grade is 1.0"></picture></p>
 
----
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hobby-tennis-dark.svg"><img src="assets/hobby-tennis-light.svg" alt="Table tennis, licensed coach, training most weeks"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hobby-chess-dark.svg"><img src="assets/hobby-chess-light.svg" alt="Chess"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hobby-strength-dark.svg"><img src="assets/hobby-strength-light.svg" alt="Strength training"></picture></p>
 
-## Projects
-
-Oldest first.
-
-**IC Calculator.** My first real hardware build. A calculator made from two ICs, a binary counter and a clock generator, wired by hand.
-&nbsp;&nbsp;![Digital Logic](https://img.shields.io/badge/Digital_Logic-1f6f78?style=flat-square) ![74xx ICs](https://img.shields.io/badge/74xx_ICs-1f6f78?style=flat-square)
-
-**Coilgun.** An electromagnetic coilgun with built-in velocity measurement.
-&nbsp;&nbsp;![Power Electronics](https://img.shields.io/badge/Power_Electronics-1f6f78?style=flat-square) ![Sensors](https://img.shields.io/badge/Sensors-1f6f78?style=flat-square)
-
-**DIY Flipper Zero.** One board with a CC1101 sub-GHz radio, a PN532 NFC reader, an IR stage, an OLED and SD-card logging. Tested on our school's cafeteria cards and IR devices, with permission.
-&nbsp;&nbsp;![CC1101](https://img.shields.io/badge/CC1101-1f6f78?style=flat-square) ![PN532](https://img.shields.io/badge/PN532_NFC-1f6f78?style=flat-square) ![RF](https://img.shields.io/badge/Sub--GHz_RF-1f6f78?style=flat-square) ![IR](https://img.shields.io/badge/IR-1f6f78?style=flat-square)
-
-**Stratoflights.** School stratosphere balloon project. I'm responsible for all the onboard electronics: sensors, power supply and data logging.
-&nbsp;&nbsp;![Sensors](https://img.shields.io/badge/Sensors-1f6f78?style=flat-square) ![Data Logging](https://img.shields.io/badge/Data_Logging-1f6f78?style=flat-square)
-
-**ML projects.** Regression and classification with XGBoost, Random Forest and MLPs, and time-series forecasting of CO2 data with SARIMAX. Tuned with GridSearchCV.
-&nbsp;&nbsp;![XGBoost](https://img.shields.io/badge/XGBoost-4a5568?style=flat-square) ![scikit-learn](https://img.shields.io/badge/scikit--learn-4a5568?style=flat-square) ![Time Series](https://img.shields.io/badge/Time_Series-4a5568?style=flat-square)
-
-**Claude Usage Display.** An ESP8266 with an OLED that shows my live Claude token usage and when the limit resets.
-&nbsp;&nbsp;![ESP8266](https://img.shields.io/badge/ESP8266-1f6f78?style=flat-square) ![OLED](https://img.shields.io/badge/OLED-1f6f78?style=flat-square) ![REST API](https://img.shields.io/badge/REST_API-4a5568?style=flat-square)
-
-**Datasheet → Register Map.** Reads a chip's datasheet PDF and generates a register map and a driver from it.
-&nbsp;&nbsp;![TypeScript](https://img.shields.io/badge/TypeScript-4a5568?style=flat-square) ![PDF Parsing](https://img.shields.io/badge/PDF_Parsing-4a5568?style=flat-square) ![Codegen](https://img.shields.io/badge/Codegen-4a5568?style=flat-square)
-
-**Gestura** *(capstone)*. Six IMUs on a glove: a XIAO nRF52840 Sense plus five MPU-6050s on an I2C mux, fused with a Madgwick filter and streamed over BLE to a web dashboard with a 3D hand model. Next step is training the gesture model and running it fully on the microcontroller, so the glove turns gestures into text on its own.
-&nbsp;&nbsp;![XIAO nRF52840](https://img.shields.io/badge/XIAO_nRF52840-1f6f78?style=flat-square) ![TinyML](https://img.shields.io/badge/TinyML-1f6f78?style=flat-square) ![IMU](https://img.shields.io/badge/IMU-1f6f78?style=flat-square) ![BLE](https://img.shields.io/badge/BLE-1f6f78?style=flat-square)
-
-**Tiny Tapeout** *(next)*. Taking a small digital design all the way to fabricated silicon.
-&nbsp;&nbsp;![Digital Design](https://img.shields.io/badge/Digital_Design-1f6f78?style=flat-square) ![Verilog](https://img.shields.io/badge/Verilog-1f6f78?style=flat-square) ![ASIC](https://img.shields.io/badge/ASIC-1f6f78?style=flat-square)
-
----
-
-## Timeline
-
-<div align="center">
-<img src="./timeline.svg" alt="Build timeline: IC Calculator (2023), DIY Flipper Zero (2025), Claude Usage Display and Datasheet to Register Map (2026), Gestura (now), Tiny Tapeout (next)" width="100%">
-</div>
-
----
-
-## Stack
-
-**Embedded**
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
-![PlatformIO](https://img.shields.io/badge/PlatformIO-FF7F00?style=flat-square&logo=platformio&logoColor=white)
-
-**ML**
-![Python](https://img.shields.io/badge/Python-3670A0?style=flat-square&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-
-**Web**
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-
-**Learning**
-![Verilog](https://img.shields.io/badge/Verilog-555555?style=flat-square)
-
----
-
-## Background
-
-Abitur 1.4 (Maths, Physics, Chemistry). Olympiad participant in maths, physics and chemistry. DPG, DMV and GDCh prizes, Ferry-Porsche-Preis, e-fellows scholarship. CS50x.
-
-Outside of engineering: licensed table tennis coach (DTTB), still training most weeks. Chess and strength training.
-
-<br>
-
-<div align="center">
-<sub>Reach me at <a href="mailto:nagpal.2352@gmail.com">nagpal.2352@gmail.com</a></sub>
-</div>
-
----
-
-<div align="center">
-
-<img src="https://github-readme-stats-roan-ten-33.vercel.app/api?username=PiyushPapaya&show_icons=true&theme=dark&bg_color=0d1117&title_color=ffffff&icon_color=ffffff&text_color=c9d1d9&border_color=ffffff&hide_border=false&card_width=480&count_private=true" height="195" alt="GitHub stats">
-&nbsp;
-<img src="https://github-readme-stats-roan-ten-33.vercel.app/api/top-langs/?username=PiyushPapaya&layout=compact&theme=dark&bg_color=0d1117&title_color=ffffff&icon_color=ffffff&text_color=c9d1d9&border_color=ffffff&hide_border=false&card_width=380&langs_count=8" height="195" alt="Top languages">
-
-</div>
+<sub>Every model is drawn by <a href="scripts/">a small Python script</a>. The wafer and the commit map redraw themselves once a day.</sub>
