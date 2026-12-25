@@ -62,21 +62,21 @@ class Theme:
             s.save("link-" + l.lower(), w, 34, text(0, 22, l, 16, ink) + f'<path d="M0 31H{w-14}" stroke="{ir((.1,.3,.75,.55)[i])}" stroke-width="2"/>', l)
         A = ["A glove with six motion sensors that", "streams a live 3D hand over Bluetooth."]; B = ["Working: sensing and the 3D view.", "Next: recognising fingerspelling on", "the glove's own chip."]; alt = "Cheirograph: " + " ".join(A + B)
         h = M.hand(); sk = s.skin(.06, .009, .009, .016)
-        s.save("cheirograph", W, 390, h.svg(562, 205, 4.9, sk, 1.1) + text(1, 42, "Cheirograph", 44, ink, True) + para(2, 80, A, 16.5, ink) + para(2, 322, B, 15, mut), alt)
+        s.save("cheirograph", W, 270, h.svg(600, 133, 4, sk, 1.1) + text(1, 36, "Cheirograph", 36, ink, True) + para(2, 68, A, 16, ink) + para(2, 206, B, 14.5, mut), alt)
         s.save("cheirograph-m", MW, 420, h.svg(200, 226, 3.4, sk, 1.1) + text(1, 36, "Cheirograph", 38, ink, True) + para(2, 68, A, 17, ink) + para(2, 364, B, 16, mut), alt)
-        for k, name, m, u, d, ph in (("iris", "Iris", M.iris(), 3.05, ["Watches whether you stay on task, and lets you", "control Windows with hands, eyes and lips."], .42),
-                                  ("respec", "ReSpec", M.car(), 2.9, ["3,610 customer comments become a ranked list", "for the next BMW 5 Series. 24 h hackathon, team."], .02),
-                                  ("usage", "Claude Usage Display", M.display(), 4.1, ["A desk gadget that shows my token usage", "and the time until the limit resets."], .3),
-                                  ("quantum", "Quantum Gates", M.bloch(), 3.4, ["Grover's search algorithm, made visible", "on a Bloch sphere in the browser."], .55),
-                                  ("chipr", "Chipr", M.chip(), 3.25, ["Reads a sensor datasheet and writes the", "register map and C driver, page by page."], .12),
-                                  ("workbench", "The Workbench", M.desk(), 3.5, ["My portfolio: an electronics desk in 3D", "that you can walk up to and use."], .7)):
-            s.save(k, 415, 360, m.svg(207, 146, u, s.skin(ph, .011, .01, .011)) + text(1, 311, name, 25, ink, True) + para(1, 335, d, 14.5, mut), name + ": " + " ".join(d))
-        s.save("models", 460, 84, text(1, 36, "Models I trained", 38, ink, True) + text(2, 68, "Each scene shows what the model learned from. Oldest first.", 15.5, mut), "Models I trained")
+        for k, name, m, u, d, ph in (("iris", "Iris", M.iris(), 2.05, ["Checks that you stay on task, and lets you", "control Windows by hand, eyes and lips."], .42),
+                                  ("respec", "ReSpec", M.car(), 1.95, ["Ranks 3,610 customer comments for the", "next BMW 5 Series. 24 h hackathon, team."], .02),
+                                  ("usage", "Claude Usage Display", M.display(), 2.7, ["A desk gadget that shows my token usage", "and the time until the limit resets."], .3),
+                                  ("quantum", "Quantum Gates", M.bloch(), 2.25, ["Grover's search algorithm, made visible", "on a Bloch sphere in the browser."], .55),
+                                  ("chipr", "Chipr", M.chip(), 2.15, ["Reads a sensor datasheet and writes the", "register map and C driver, page by page."], .12),
+                                  ("workbench", "The Workbench", M.desk(), 2.35, ["My portfolio: an electronics desk in 3D", "that you can walk up to and use."], .7)):
+            s.save(k, 280, 256, m.svg(138, 97, u, s.skin(ph, .011, .01, .011)) + text(1, 212, name, 22, ink, True) + para(1, 232, d, 13.5, mut), name + ": " + " ".join(d))
+        s.save("models", 460, 70, text(1, 34, "Models I trained", 34, ink, True) + text(2, 61, "Each scene shows what the model learned from. Oldest first.", 15.5, mut), "Models I trained")
         for row in (0, 1):
             m = M.landscape(row); sk = s.skin(.02 + row * .42, .0036, -.0036, .008)
             for k in range(5):
                 key, a, b, _ = M.SCENES[row * 5 + k]; x0 = k * 168
-                s.save("ml-" + key, 168, 292, f'<g transform="translate({-x0} 0)">{m.svg(84, 158, 3.5, sk, 1, (0, 0, 0), (x0, x0 + 168))}</g>' + text(84, 260, a, 16, ink, anchor="middle") + text(84, 280, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
+                s.save("ml-" + key, 168, 246, f'<g transform="translate({-x0} 0)">{m.svg(84, 124, 3.5, sk, 1, (0, 0, 0), (x0, x0 + 168))}</g>' + text(84, 219, a, 15.5, ink, anchor="middle") + text(84, 237, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         self_ = ["A multiply-accumulate unit, the basic cell of AI chips,", "for Tiny Tapeout. Still on the drawing board."]
         def mac(cx, cy, u):
             o = ""
@@ -86,19 +86,19 @@ class Theme:
                     o += f'<path class="b{d}" d="M{num(X)} {num(Y-u/2)}l{u} {u/2}v9l-{u} {u/2}l-{u}-{u/2}v-9zM{num(X-u)} {num(Y)}l{u} {u/2}l{u}-{u/2}M{num(X)} {num(Y+u/2)}v9" fill="{s.bg}" stroke="{ir(.1+d*.1)}" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 2.5"/>'
             return o
         css = "@keyframes b{0%,70%,100%{stroke-width:1.1}35%{stroke-width:2.6}}" + "".join(f".b{d}{{animation:b 5s {d*.22:.2f}s infinite}}" for d in range(7)); alt = "Next: my own silicon. " + " ".join(self_)
-        s.save("silicon", W, 170, mac(156, 28, 19) + text(312, 80, "Next: my own silicon", 30, ink, True) + para(313, 108, self_, 15.5, mut), alt, css)
+        s.save("silicon", W, 124, mac(110, 14, 14) + text(230, 48, "Next: my own silicon", 28, ink, True) + para(231, 74, self_, 15, mut), alt, css)
         s.save("silicon-m", MW, 240, mac(200, 18, 18) + text(1, 172, "Next: my own silicon", 30, ink, True) + para(2, 200, ["A multiply-accumulate unit, the basic cell of", "AI chips. Still on the drawing board."], 16, mut), alt, css)
-        for mob in (0, 1): s.stack(mob)
-        s.save("background", 400, 96, text(1, 36, "Background", 38, ink, True) + para(2, 66, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
+        s.stack()
+        s.save("background", 400, 86, text(1, 34, "Background", 34, ink, True) + para(2, 59, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
         for i, (k, a, b, f, u) in enumerate(M.AWARDS):
-            s.save("award-" + k, 141, 258, f().svg(70.5, 174, u, s.skin(.03 + i * .16, .00265 * u, -.00118 * u, .00206 * u), 1, (0, 0, 0)) + text(70.5, 228, a, 15 if len(a) < 16 else 14.5, ink, anchor="middle") + text(70.5, 248, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
+            s.save("award-" + k, 141, 188, f().svg(70.5, 120, u * .84, s.skin(.03 + i * .16, .00265 * u, -.00118 * u, .00206 * u), 1, (0, 0, 0)) + text(70.5, 164, a, 15 if len(a) < 16 else 14.5, ink, anchor="middle") + text(70.5, 182, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         for i, (k, a, b, f, u) in enumerate(M.HOBBIES):
-            s.save("hobby-" + k, 280, 258, f().svg(140, 100, u, s.skin(.1 + i * .3, .011, .01, .012)) + text(140, 226, a, 22, ink, True, "middle") + text(140, 248, b, 14, mut, anchor="middle"), a + (", " + b if b else ""))
+            s.save("hobby-" + k, 280, 200, f().svg(140, 77, u * .78, s.skin(.1 + i * .3, .011, .01, .012)) + text(140, 173, a, 20, ink, True, "middle") + text(140, 192, b, 13.5, mut, anchor="middle"), a + (", " + b if b else ""))
 
-    def stack(s, mob):
-        S = [("Machine learning", "Python, TensorFlow, scikit-learn", ""), ("Software", "TypeScript, React, Three.js", ""), ("Firmware", "C, C++, Arduino, ESP32, nRF52840", "C, C++, ESP32, nRF52840"), ("Digital logic", "Verilog, first design for Tiny Tapeout", "Verilog, first design"), ("Quantum", "gates and circuits, still learning", "gates, still learning")]
+    def stack(s):
+        S = [("Machine learning", "Python, TensorFlow, scikit-learn"), ("Software", "TypeScript, React, Three.js"), ("Firmware", "C, C++, ESP32, nRF52840"), ("Digital logic", "Verilog, first design"), ("Quantum", "gates, still learning")]
         rel = [lambda x, y: 5 + 4 * math.sin(x / 2.6) * math.cos(y / 3.1), lambda x, y: 2 + 5 * ((x // 4 + y // 5) % 2), lambda x, y: 2 + 6 * (x % 5 == 2), lambda x, y: 2 + 7 * (x % 4 < 2 and y % 4 < 2), lambda x, y: 6 + 5 * math.sin(math.hypot(x - 9.5, y - 9.5) * 1.1)]
-        n = 20; u, cx, top, gap, tx = (4.6, 94, 62, 74, 196) if mob else (9.4, 198, 112, 84, 462); k = u / 9.4; o = ""
+        n = 20; u, cx, top, gap, tx = 4.6, 94, 104, 70, 200; k = u / 9.4; o = text(1, 34, "Skills", 34, s.ink, True)
         for i in range(4, -1, -1):
             cy = top + i * gap
             for d in range(2 * n - 1):
@@ -108,9 +108,8 @@ class Theme:
                     if y == n - 1 or rel[i](x, y + 1) < H: o += f'<path fill="{mix(col, "#05070c", .28)}" d="M{num(X-u)} {num(Y)}l{num(u)} {num(q)}v{num(e)}l{num(-u)} {num(-q)}z"/>'
                     if x == n - 1 or rel[i](x + 1, y) < H: o += f'<path fill="{mix(col, "#05070c", .5)}" d="M{num(X+u)} {num(Y)}l{num(-u)} {num(q)}v{num(e)}l{num(u)} {num(-q)}z"/>'
                     o += f'<path fill="{col}" d="M{num(X)} {num(Y-q)}l{num(u)} {num(q)}l{num(-u)} {num(q)}l{num(-u)} {num(-q)}z"/>'
-        for i, (a, b, short) in enumerate(S):
-            y = top + i * gap; o += ("" if mob else f'<path d="M398 {y}H448" stroke="{s.ir(i*.19+.02)}" stroke-width="1.5"/>') + text(tx, y + 2, a, 23, s.ink, True) + text(tx, y + 25, short if mob and short else b, 13.5 if mob else 15.5, s.mut)
-        s.save("stack-m" if mob else "stack", MW if mob else W, 426 if mob else 552, o, "Skills. " + ". ".join(f"{a}: {b}" for a, b, _ in S))
+        for i, (a, b) in enumerate(S): y = top + i * gap; o += text(tx, y + 2, a, 22, s.ink, True) + text(tx, y + 23, b, 13.5, s.mut)
+        s.save("stack", 420, 440, o, "Skills. " + ". ".join(f"{a}: {b}" for a, b in S))
 
     # ---------- parts redrawn every day ----------
     def wafer(s, cal, mob):
@@ -131,18 +130,18 @@ class Theme:
         shine = "".join(f'<rect x="{x}" y="-{R}" width="{k}" height="{2*R}" fill="url(#sh)"/>' for x, k in ((-190, 150), (20, 230)))
         body = (f'<defs><clipPath id="c"><circle r="{R}"/></clipPath><linearGradient id="sh"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".17"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
                 f'<linearGradient id="sc"><stop stop-color="{s.ink}" stop-opacity="0"/><stop offset="1" stop-color="{s.ink}" stop-opacity="{.3 if s.dark else .16}"/></linearGradient><linearGradient id="rim" x2="1" y2="1">' + "".join(f'<stop offset="{i/5}" stop-color="{p}"/>' for i, p in enumerate(s.pal)) + '</linearGradient></defs>'
-                f'<g transform="{"translate(206 392) rotate(-13) scale(.72 .65)" if mob else "translate(585 262) rotate(-13) scale(1 .9)"}"><circle r="{R}" fill="{"#141a24" if s.dark else "#eef1f5"}" stroke="url(#rim)" stroke-width="1.6"/><g clip-path="url(#c)">{g}'
+                f'<g transform="{"translate(206 392) rotate(-13) scale(.72 .65)" if mob else "translate(640 172) rotate(-13) scale(.74 .64)"}"><circle r="{R}" fill="{"#141a24" if s.dark else "#eef1f5"}" stroke="url(#rim)" stroke-width="1.6"/><g clip-path="url(#c)">{g}'
                 f'<g>{shine}<animateTransform attributeName="transform" type="rotate" values="8;52;8" dur="18s" repeatCount="indefinite"/></g><g class="mo"><rect x="-70" y="-{R}" width="70" height="{2*R}" fill="url(#sc)"/><animateTransform attributeName="transform" type="translate" values="-{R} 0;{R+70} 0;{R+70} 0" keyTimes="0;.55;1" dur="9s" repeatCount="indefinite"/></g></g>'
                 f'<g class="run" fill="none" stroke="{s.ink}" stroke-width="1.5">{run}</g>{td}</g>')
         tag = ["Chip design and machine learning,", "with a soft spot for quantum."]; note = ["One die per day of the past year.", f"Outlined: my longest streak, {best} days.", "Flickering: today, not measured yet."]
         if mob: body += text(1, 66, "Piyush", 74, s.ink, True) + text(1, 134, "Nagpal", 74, s.ink, True) + para(3, 172, tag, 18.5, s.ink) + para(3, 606, note, 15, s.mut)
-        else: body += text(40, 92, "Piyush", 74, s.ink, True) + text(40, 162, "Nagpal", 74, s.ink, True) + para(43, 206, tag, 17, s.ink) + para(43, 394, note, 13.5, s.mut)
+        else: body += text(0, 70, "Piyush", 72, s.ink, True) + text(0, 136, "Nagpal", 72, s.ink, True) + para(3, 176, tag, 17, s.ink) + para(3, 292, note, 13.5, s.mut)
         css = ("@keyframes s{50%{opacity:.72}}" + "".join(f".s{i}{{animation:s {5+i}s ease-in-out {i*.7:.1f}s infinite}}" for i in range(5))
                + "@keyframes q{0%,40%{opacity:1}50%,90%{opacity:.12}}.q0{animation:q 1.6s infinite}.q1{animation:q 1.6s -.8s infinite}@keyframes r{0%,30%{opacity:.15}50%,85%{opacity:1}}.run{animation:r 9s infinite}")
-        s.save("header-m" if mob else "header", MW if mob else W, 664 if mob else 450, body, "Piyush Nagpal. " + " ".join(tag) + " A silicon wafer with one die per day, coloured by contributions.", css)
+        s.save("header-m" if mob else "header", MW if mob else W, 664 if mob else 345, body, "Piyush Nagpal. " + " ".join(tag) + " A silicon wafer with one die per day, coloured by contributions.", css)
 
-    def commits(s, cal, mob):
-        wk = [w["contributionDays"] for w in cal["weeks"]]; n = len(wk); u, ox, oy, hk = (6.35, 50, 156, .62) if mob else (13.6, 102, 128, 1); q = u / 2; o = ""; act = []; last = None
+    def commits(s, cal):
+        wk = [w["contributionDays"] for w in cal["weeks"]]; n = len(wk); u, ox, oy, hk = 6.75, 50, 148, .64; q = u / 2; o = ""; act = []; last = None
         for i, w in enumerate(wk):
             for day in w:
                 d = dt.date.fromisoformat(day["date"]); j = (d.weekday() + 1) % 7; k = day["contributionCount"]; h = (10 + 15 * math.log2(1 + k) if k else 3) * hk
@@ -151,13 +150,12 @@ class Theme:
                 o += f'<path fill="{mix(col, "#05070c", .26)}" d="M{num(X-g)} {num(Y)}l{num(g)} {num(p)}v{num(h)}l{num(-g)} {num(-p)}z"/><path fill="{mix(col, "#05070c", .5)}" d="M{num(X+g)} {num(Y)}l{num(-g)} {num(p)}v{num(h)}l{num(g)} {num(-p)}z"/><path fill="{col}" {top}'
                 if k: o += f'<path class="w" style="animation-delay:{i*.09:.2f}s" fill="#fff" {top}'; act.append((k, d))
             d0 = dt.date.fromisoformat(w[0]["date"])
-            if d0.day <= 7 and 0 < i < n - 1 and not (mob and d0.month % 2): o += text(ox + (i - 7) * u - (3 if mob else 6), oy + (i + 7) * q + 14, d0.strftime("%b"), 13.5, s.mut, anchor="end")
+            if d0.day <= 7 and 0 < i < n - 1 and d0.month % 2 == 0: o += text(ox + (i - 7) * u - 3, oy + (i + 7) * q + 14, d0.strftime("%b"), 13.5, s.mut, anchor="end")
         best, _ = streak([(d["date"], d["contributionCount"]) for w in wk for d in w][-365:]); top = max(act); stats = (cal["totalContributions"], "contributions"), (best, "days, longest streak"), (top[0], f"on {top[1]:%B} {top[1].day}, my best day")
-        T = "A year of commits"; sub = "Every column is one day. Taller means more contributions."
-        if mob: o += text(1, 36, T, 38, s.ink, True) + para(2, 66, ["Every column is one day. Taller means", "more contributions."], 16, s.mut)
-        else: o += text(845, 36, T, 38, s.ink, True, "end") + text(845, 66, sub, 15.5, s.mut, anchor="end")
-        for i, (a, b) in enumerate(stats): y = (396 if mob else 424) + i * 42; o += text(1, y, str(a), 34, s.ink, True) + text(76, y - 1, b, 16 if mob else 15, s.mut)
-        s.save("commits-m" if mob else "commits", MW if mob else W, 496 if mob else 556, o, f"{T}: {stats[0][0]} contributions, longest streak {best} days", "@keyframes w{0%,8%,100%{opacity:0}3%{opacity:.75}}.w{opacity:0;animation:w 9s infinite}")
+        T = "A year of commits"
+        o += text(1, 34, T, 34, s.ink, True) + text(2, 61, "One column per day. Taller means more contributions.", 14.5, s.mut)
+        for x, (a, b) in zip((1, 118, 264), stats): o += text(x, 410, str(a), 32, s.ink, True) + text(x + 1, 431, b, 13, s.mut)
+        s.save("commits", 420, 440, o, f"{T}: {stats[0][0]} contributions, longest streak {best} days", "@keyframes w{0%,8%,100%{opacity:0}3%{opacity:.75}}.w{opacity:0;animation:w 9s infinite}")
 
 def streak(days):
     best = cur = end = 0
@@ -170,5 +168,5 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); cal = contributions()
     for name in TH:
         t = Theme(name)
-        for mob in (0, 1): t.wafer(cal, mob); t.commits(cal, mob)
+        t.wafer(cal, 0); t.wafer(cal, 1); t.commits(cal)
         if sys.argv[1:] != ["daily"]: t.static()

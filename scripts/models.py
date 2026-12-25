@@ -109,7 +109,7 @@ def landscape(row):
             x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(4, round(a / (2 * STEP)))); lx, ly = x - k * STEP, y + k * STEP
             flat = ease((max(abs(lx + .5), abs(ly + .5)) - 11) / 7); p = a / 17 + row * 2.4
             hill = 5 + 4.5 * math.sin(p) + 3 * math.sin(d / 7 + p * 1.7) + 2 * math.sin(a / 6.1 - d / 5)
-            H[x, y] = max(0, round(flat * max(0, hill) * (1.15 if d < -8 else .8 if d < 6 else .3)))
+            H[x, y] = max(0, round(flat * max(0, hill) * (.78 if d < -8 else .8 if d < 6 else .3)))
             if abs(d - 27 - 2.5 * math.sin(a / 15 + row)) < 2.6: H[x, y] = 0; m.v[x, y, 0] = "glow" if abs(d - 27 - 2.5 * math.sin(a / 15 + row)) < 1 and a // 4 % 3 == 0 else "way"
     for (x, y), h in H.items():
         low = min(H.get((x + 1, y), -4), H.get((x, y + 1), -4))
@@ -118,9 +118,9 @@ def landscape(row):
     for k in range(5): m.put(SCENES[row * 5 + k][3](), k * STEP, -k * STEP)
     r = random.Random(row + 3)                               # a few loose trees on the hills
     for _ in range(26):
-        a, d = r.randrange(-10, STEP * 8 + 10), r.randrange(-40, -14); x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(4, round(a / (2 * STEP))))
+        a, d = r.randrange(-10, STEP * 8 + 10), r.randrange(-32, -14); x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(4, round(a / (2 * STEP))))
         if (x, y) in H and max(abs(x - k * STEP), abs(y + k * STEP)) > 13:
-            t = Vox(); tree(t, 0, 0, r.randrange(6, 10)); m.put(t, x, y, H[x, y])
+            t = Vox(); tree(t, 0, 0, r.randrange(5, 8)); m.put(t, x, y, H[x, y])
     return m
 
 # ---------- projects ----------
