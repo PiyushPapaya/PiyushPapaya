@@ -70,13 +70,14 @@ class Theme:
                                   ("quantum", "Quantum Gates", M.bloch(), 3.4, ["Grover's search algorithm, made visible", "on a Bloch sphere in the browser."], .55),
                                   ("chipr", "Chipr", M.chip(), 3.25, ["Reads a sensor datasheet and writes the", "register map and C driver, page by page."], .12),
                                   ("workbench", "The Workbench", M.desk(), 3.5, ["My portfolio: an electronics desk in 3D", "that you can walk up to and use."], .7)):
-            s.save(k, 415, 360, m.svg(207, 146, u, s.skin(ph, .011, .01, .011)) + text(1, 311, name, 25, ink, True) + para(1, 335, d, 14.5, mut), name + ": " + " ".join(d))
-        s.save("models", 460, 84, text(1, 36, "Models I trained", 38, ink, True) + text(2, 68, "Each scene shows what the model learned from. Oldest first.", 15.5, mut), "Models I trained")
+            s.save(k, 415, 392, m.svg(207, 146, u, s.skin(ph, .011, .01, .011)) + text(1, 311, name, 25, ink, True) + para(1, 335, d, 14.5, mut), name + ": " + " ".join(d))
+        s.save("projects", 400, 56, text(1, 36, "Projects", 38, ink, True), "Projects"); s.save("outside", 400, 56, text(1, 36, "Outside engineering", 38, ink, True), "Outside engineering")
+        s.save("models", 460, 96, text(1, 36, "Models I trained", 38, ink, True) + text(2, 68, "Each scene shows what the model learned from. Oldest first.", 15.5, mut), "Models I trained")
         for row in (0, 1):
             m = M.landscape(row); sk = s.skin(.02 + row * .42, .0036, -.0036, .008)
             for k in range(5):
                 key, a, b, _ = M.SCENES[row * 5 + k]; x0 = k * 168
-                s.save("ml-" + key, 168, 292, f'<g transform="translate({-x0} 0)">{m.svg(84, 158, 3.5, sk, 1, (0, 0, 0), (x0, x0 + 168))}</g>' + text(84, 260, a, 16, ink, anchor="middle") + text(84, 280, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
+                s.save("ml-" + key, 168, 312, f'<g transform="translate({-x0} 0)">{m.svg(84, 158, 3.5, sk, 1, (0, 0, 0), (x0, x0 + 168))}</g>' + text(84, 260, a, 16, ink, anchor="middle") + text(84, 280, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         self_ = ["A multiply-accumulate unit, the basic cell of AI chips,", "for Tiny Tapeout. Still on the drawing board."]
         def mac(cx, cy, u):
             o = ""
@@ -89,7 +90,7 @@ class Theme:
         s.save("silicon", W, 170, mac(156, 28, 19) + text(312, 80, "Next: my own silicon", 30, ink, True) + para(313, 108, self_, 15.5, mut), alt, css)
         s.save("silicon-m", MW, 240, mac(200, 18, 18) + text(1, 172, "Next: my own silicon", 30, ink, True) + para(2, 200, ["A multiply-accumulate unit, the basic cell of", "AI chips. Still on the drawing board."], 16, mut), alt, css)
         for mob in (0, 1): s.stack(mob)
-        s.save("background", 400, 96, text(1, 36, "Background", 38, ink, True) + para(2, 66, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
+        s.save("background", 400, 104, text(1, 36, "Background", 38, ink, True) + para(2, 66, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
         for i, (k, a, b, f, u) in enumerate(M.AWARDS):
             s.save("award-" + k, 141, 258, f().svg(70.5, 174, u, s.skin(.03 + i * .16, .00265 * u, -.00118 * u, .00206 * u), 1, (0, 0, 0)) + text(70.5, 228, a, 15 if len(a) < 16 else 14.5, ink, anchor="middle") + text(70.5, 248, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         for i, (k, a, b, f, u) in enumerate(M.HOBBIES):
