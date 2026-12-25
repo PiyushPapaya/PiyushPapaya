@@ -298,33 +298,40 @@ AWARDS = [("dpg", "DPG prize", "physics", a_physics, 3.4), ("dmv", "DMV prize", 
           ("porsche", "Ferry-Porsche-Preis", "maths and STEM", a_porsche, 1.9125), ("efellows", "e-fellows", "scholarship", a_scholar, 3.4), ("abitur", "Abitur 1.4", "top grade is 1.0", a_abitur, 3.4)]
 
 # ---------- outside engineering ----------
-def tennis():
-    m = Vox(); m.box(-3, -5, 0, 47, 29, 1, "plate"); m.box(0, 0, 10, 44, 24, 12, "body"); m.box(0, 0, 12, 44, 1, 13, "paper"); m.box(0, 23, 12, 44, 24, 13, "paper"); m.box(0, 11, 12, 44, 12, 13, "paper")
-    m.box(0, 0, 12, 1, 24, 13, "paper"); m.box(43, 0, 12, 44, 24, 13, "paper"); m.box(22, -2, 12, 23, 26, 16, "ring"); m.box(22, -2, 16, 23, 26, 17, "paper")
+def bat(m, c, n, g, front, back):
+    """Table tennis bat: a tilted disc with normal n and a handle pointing along g."""
+    unit = lambda v: [k / math.hypot(*v) for k in v]; n = unit(n); d = sum(a * b for a, b in zip(g, n)); g = unit([a - d * b for a, b in zip(g, n)])
+    for x in range(-16, 17):
+        for y in range(-16, 17):
+            for z in range(-16, 17):
+                t = x * n[0] + y * n[1] + z * n[2]; s = x * g[0] + y * g[1] + z * g[2]; w = math.sqrt(max(0, x * x + y * y + z * z - t * t - s * s)); r = math.hypot(s, w); p = c[0] + x, c[1] + y, c[2] + z
+                if abs(t) < 1.8 and r < 7.6: m.v[p] = front if t > .5 else "wood" if t > -.5 else back
+                elif abs(t) < 1.4 and 7.6 <= s < 14.5 and w < 1.5: m.v[p] = "wood"
+def tennis():        # a rally: two bats behind the table, the ball lands after crossing the net
+    m = Vox(); m.box(-8, -4, 0, 52, 28, 1, "plate"); m.box(0, 0, 10, 44, 24, 12, "body")
+    for y in (0, 11, 23): m.box(0, y, 12, 44, y + 1, 13, "paper")
+    for x in (0, 43): m.box(x, 0, 12, x + 1, 24, 13, "paper")
+    m.box(22, -2, 12, 23, 26, 16, "ring"); m.box(22, -2, 16, 23, 26, 17, "paper")
     for x in (3, 38):
         for y in (2, 20): m.box(x, y, 1, x + 2, y + 2, 10, "rim")
-    n = (-.34, .9, .28); L = math.hypot(*n); n = [k / L for k in n]; g = (.72, .1, -.7); d = sum(a * b for a, b in zip(g, n)); g = [a - d * b for a, b in zip(g, n)]; L = math.hypot(*g); g = [k / L for k in g]
-    c = (7, 13, 27)                                           # the bat: a tilted disc with a handle, rubber red and black
-    for x in range(-14, 16):
-        for y in range(-12, 12):
-            for z in range(-16, 12):
-                t = x * n[0] + y * n[1] + z * n[2]; s = x * g[0] + y * g[1] + z * g[2]; w = math.sqrt(max(0, x * x + y * y + z * z - t * t - s * s)); r = math.hypot(s, w)
-                if abs(t) < 1.8 and r < 8: m.v[c[0] + x, c[1] + y, c[2] + z] = "hot" if t > .1 else "dark"
-                elif abs(t) < 1.3 and 8 <= s < 15 and w < 1.6: m.v[c[0] + x, c[1] + y, c[2] + z] = "wood"
-    m.ball(32, 9, 24, 2, "glow")
+    bat(m, (-8, 7, 26), (.9, .3, .3), (-.1, .55, -.8), "hot", "dark"); bat(m, (60, 9, 25), (.9, .35, -.1), (.1, .5, -.8), "d0", "hot")
+    for x in range(0, 31, 3): m.v[x, 7 + x // 6, round(27 - .0165 * (x - 8) ** 2 + .6)] = "gold"    # flight over the net
+    for x in range(36, 54, 3): m.v[x, 7 + x // 6, round(24 - .055 * (x - 47) ** 2)] = "gold"        # and up again after the bounce
+    m.ball(33, 13, 15, 2, "gold")
     return m
-def chess():
-    m = Vox(); m.box(-2, -2, 0, 34, 34, 2, "wood")
+def chess():         # London System: pawns on c3, d4 and e3, knight on f3 and the bishop (gold) out on f4
+    q = 6; m = Vox(); m.box(-2, -2, 0, 8 * q + 2, 8 * q + 2, 2, "wood")
     for i in range(8):
-        for j in range(8): m.box(i * 4, j * 4, 2, i * 4 + 4, j * 4 + 4, 3, "body" if (i + j) % 2 else "paper")
-    def piece(k, i, j, c):
-        x, y, z = i * 4 + 2, j * 4 + 2, 3
-        if k == "N": m.rot([1.9, 1.5], c, x, y, z); m.box(x - 1, y - 1, z + 2, x + 1, y + 1, z + 7, c); m.box(x - 1, y + 1, z + 4, x + 1, y + 2, z + 6, c); m.box(x - 1, y - 1, z + 7, x, y, z + 8, c); return
-        m.rot({"P": [1.9, 1.5, .9, .9, 1.5, 1.5], "R": [1.9, 1.9, 1.5, 1.5, 1.5, 1.9, 1.9], "B": [1.9, 1.5, .9, .9, 1.5, 1.5, 1.5, .9, .8], "Q": [1.9, 1.9, 1.5, .9, .9, .9, 1.5, 1.9, 1.9, .9], "K": [1.9, 1.9, 1.5, .9, .9, .9, 1.5, 1.9, 1.5]}[k], c, x, y, z)
-        if k == "R": m.box(x - 2, y - 1, z + 6, x + 2, y + 1, z + 7, c); m.cut(x - 1, y - 1, z + 6, x + 1, y + 1, z + 7)
-        if k == "K": m.box(x - 1, y, z + 9, x, y + 1, z + 13, c); m.box(x - 2, y, z + 11, x + 1, y + 1, z + 12, c)
-        if k == "Q": m.box(x - 1, y - 1, z + 10, x, y, z + 11, "gold")
-    for i, k in enumerate("RNBQKBNR"): piece(k, i, 0, "night"); piece("P", i, 1, "night"); piece("P", i, 6, "ivory"); piece(k, i, 7, "ivory")
+        for j in range(8): m.box(i * q, j * q, 2, i * q + q, j * q + q, 3, "body" if (i + j) % 2 else "rim")
+    P = {"p": [1.9, 1.5, .8, .8, 1.5, 1.5], "b": [2.4, 1.9, .8, .8, .8, 1.5, 1.9, 1.5, .8], "k": [2.4, 2.4, 1.5, .8, .8, .8, 1.5, 1.9, 1.9]}
+    for j, row in enumerate("......k. pp...ppp ...bpn.. ..pp.... ...P.B.. ..P.PN.. PP...PPP ......K.".split()):
+        for i, ch in enumerate(row):
+            if ch == ".": continue
+            c = "gold" if ch == "B" else "ivory" if ch.isupper() else "night"; x, y, z = i * q + 3, j * q + 3, 3
+            if ch in "nN":
+                m.rot([2.4, 1.9], c, x, y, z); m.box(x - 1, y - 1, z + 2, x + 1, y + 1, z + 8, c); m.box(x + 1, y - 1, z + 5, x + 3, y + 1, z + 7, c); m.box(x - 1, y - 1, z + 8, x, y + 1, z + 9, c)
+            else: m.rot(P[ch.lower()], c, x, y, z)
+            if ch in "kK": m.box(x - 1, y, z + 9, x, y + 1, z + 13, c); m.box(x - 2, y, z + 11, x + 1, y + 1, z + 12, c)
     return m
 def barbell():
     m = Vox(); m.box(-3, -9, 0, 39, 13, 1, "plate"); m.box(0, 1, 9, 36, 3, 11, "rim")
@@ -333,4 +340,4 @@ def barbell():
             for b in range(-9, 10):
                 if 1.2 < math.hypot(a, b) <= R: m.box(x, 2 + a, 10 + b, x + 2, 3 + a, 11 + b, "body" if x in (5, 29) else "dark" if x in (7, 27) else "hot")
     return m
-HOBBIES = [("tennis", "Table tennis", "licensed coach, training most weeks", tennis, 2.75), ("chess", "Chess", "", chess, 3.5), ("strength", "Strength training", "", barbell, 3.5)]
+HOBBIES = [("tennis", "Table tennis", "licensed coach, training most weeks", tennis, 2.5), ("chess", "Chess", "London System", chess, 2.5), ("strength", "Strength training", "", barbell, 3.5)]

@@ -62,21 +62,22 @@ class Theme:
             s.save("link-" + l.lower(), w, 34, text(0, 22, l, 16, ink) + f'<path d="M0 31H{w-14}" stroke="{ir((.1,.3,.75,.55)[i])}" stroke-width="2"/>', l)
         A = ["A glove with six motion sensors that", "streams a live 3D hand over Bluetooth."]; B = ["Working: sensing and the 3D view.", "Next: recognising fingerspelling on", "the glove's own chip."]; alt = "Cheirograph: " + " ".join(A + B)
         h = M.hand(); sk = s.skin(.06, .009, .009, .016)
-        s.save("cheirograph", W, 270, h.svg(600, 133, 4, sk, 1.1) + text(1, 36, "Cheirograph", 36, ink, True) + para(2, 68, A, 16, ink) + para(2, 206, B, 14.5, mut), alt)
+        s.save("cheirograph", W, 284, h.svg(600, 133, 4, sk, 1.1) + text(1, 36, "Cheirograph", 36, ink, True) + para(2, 68, A, 16, ink) + para(2, 206, B, 14.5, mut), alt)
         s.save("cheirograph-m", MW, 420, h.svg(200, 226, 3.4, sk, 1.1) + text(1, 36, "Cheirograph", 38, ink, True) + para(2, 68, A, 17, ink) + para(2, 364, B, 16, mut), alt)
-        for k, name, m, u, d, ph in (("iris", "Iris", M.iris(), 2.05, ["Checks that you stay on task, and lets you", "control Windows by hand, eyes and lips."], .42),
-                                  ("respec", "ReSpec", M.car(), 1.95, ["Ranks 3,610 customer comments for the", "next BMW 5 Series. 24 h hackathon, team."], .02),
-                                  ("usage", "Claude Usage Display", M.display(), 2.7, ["A desk gadget that shows my token usage", "and the time until the limit resets."], .3),
-                                  ("quantum", "Quantum Gates", M.bloch(), 2.25, ["Grover's search algorithm, made visible", "on a Bloch sphere in the browser."], .55),
-                                  ("chipr", "Chipr", M.chip(), 2.15, ["Reads a sensor datasheet and writes the", "register map and C driver, page by page."], .12),
-                                  ("workbench", "The Workbench", M.desk(), 2.35, ["My portfolio: an electronics desk in 3D", "that you can walk up to and use."], .7)):
-            s.save(k, 280, 256, m.svg(138, 97, u, s.skin(ph, .011, .01, .011)) + text(1, 212, name, 22, ink, True) + para(1, 232, d, 13.5, mut), name + ": " + " ".join(d))
-        s.save("models", 460, 70, text(1, 34, "Models I trained", 34, ink, True) + text(2, 61, "Each scene shows what the model learned from. Oldest first.", 15.5, mut), "Models I trained")
+        for k, name, m, u, d, ph in (("iris", "Iris", M.iris(), 2.05, ["Checks that you stay on task. Hands,", "eyes and lips control Windows."], .42),
+                                  ("respec", "ReSpec", M.car(), 1.95, ["Ranks 3,610 customer comments for", "the BMW 5 Series. 24 h team hackathon."], .02),
+                                  ("usage", "Claude Usage Display", M.display(), 2.7, ["A desk gadget for my token usage", "and the time until the limit resets."], .3),
+                                  ("quantum", "Quantum Gates", M.bloch(), 2.25, ["Grover's search algorithm, visible", "on a Bloch sphere in the browser."], .55),
+                                  ("chipr", "Chipr", M.chip(), 2.15, ["Turns a sensor datasheet into a", "register map and a C driver."], .12),
+                                  ("workbench", "The Workbench", M.desk(), 2.35, ["My portfolio: an electronics desk", "in 3D that you can walk up to."], .7)):
+            s.save(k, 280, 282, m.svg(138, 97, u, s.skin(ph, .011, .01, .011)) + text(1, 216, name, 22, ink, True) + para(1, 239, d, 13.5, mut), name + ": " + " ".join(d))
+        s.save("projects", 400, 52, text(1, 34, "Projects", 34, ink, True), "Projects"); s.save("outside", 400, 52, text(1, 34, "Outside engineering", 34, ink, True), "Outside engineering")
+        s.save("models", 460, 80, text(1, 34, "Models I trained", 34, ink, True) + text(2, 61, "Each scene shows what the model learned from. Oldest first.", 15.5, mut), "Models I trained")
         for row in (0, 1):
             m = M.landscape(row); sk = s.skin(.02 + row * .42, .0036, -.0036, .008)
             for k in range(5):
                 key, a, b, _ = M.SCENES[row * 5 + k]; x0 = k * 168
-                s.save("ml-" + key, 168, 246, f'<g transform="translate({-x0} 0)">{m.svg(84, 124, 3.5, sk, 1, (0, 0, 0), (x0, x0 + 168))}</g>' + text(84, 219, a, 15.5, ink, anchor="middle") + text(84, 237, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
+                s.save("ml-" + key, 168, 264, f'<g transform="translate({-x0} 0)">{m.svg(84, 124, 3.5, sk, 1, (0, 0, 0), (x0, x0 + 168))}</g>' + text(84, 219, a, 15.5, ink, anchor="middle") + text(84, 237, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         self_ = ["A multiply-accumulate unit, the basic cell of AI chips,", "for Tiny Tapeout. Still on the drawing board."]
         def mac(cx, cy, u):
             o = ""
@@ -86,19 +87,19 @@ class Theme:
                     o += f'<path class="b{d}" d="M{num(X)} {num(Y-u/2)}l{u} {u/2}v9l-{u} {u/2}l-{u}-{u/2}v-9zM{num(X-u)} {num(Y)}l{u} {u/2}l{u}-{u/2}M{num(X)} {num(Y+u/2)}v9" fill="{s.bg}" stroke="{ir(.1+d*.1)}" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4 2.5"/>'
             return o
         css = "@keyframes b{0%,70%,100%{stroke-width:1.1}35%{stroke-width:2.6}}" + "".join(f".b{d}{{animation:b 5s {d*.22:.2f}s infinite}}" for d in range(7)); alt = "Next: my own silicon. " + " ".join(self_)
-        s.save("silicon", W, 124, mac(110, 14, 14) + text(230, 48, "Next: my own silicon", 28, ink, True) + para(231, 74, self_, 15, mut), alt, css)
+        s.save("silicon", W, 150, mac(138, 16, 17) + text(290, 62, "Next: my own silicon", 28, ink, True) + para(291, 90, self_, 15, mut), alt, css)
         s.save("silicon-m", MW, 240, mac(200, 18, 18) + text(1, 172, "Next: my own silicon", 30, ink, True) + para(2, 200, ["A multiply-accumulate unit, the basic cell of", "AI chips. Still on the drawing board."], 16, mut), alt, css)
         s.stack()
-        s.save("background", 400, 86, text(1, 34, "Background", 34, ink, True) + para(2, 59, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
+        s.save("background", 400, 100, text(1, 34, "Background", 34, ink, True) + para(2, 59, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
         for i, (k, a, b, f, u) in enumerate(M.AWARDS):
             s.save("award-" + k, 141, 188, f().svg(70.5, 120, u * .84, s.skin(.03 + i * .16, .00265 * u, -.00118 * u, .00206 * u), 1, (0, 0, 0)) + text(70.5, 164, a, 15 if len(a) < 16 else 14.5, ink, anchor="middle") + text(70.5, 182, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         for i, (k, a, b, f, u) in enumerate(M.HOBBIES):
-            s.save("hobby-" + k, 280, 200, f().svg(140, 77, u * .78, s.skin(.1 + i * .3, .011, .01, .012)) + text(140, 173, a, 20, ink, True, "middle") + text(140, 192, b, 13.5, mut, anchor="middle"), a + (", " + b if b else ""))
+            s.save("hobby-" + k, 280, 226, f().svg(140, 90, u * .9, s.skin(.1 + i * .3, .011, .01, .012)) + text(140, 196, a, 20, ink, True, "middle") + text(140, 216, b, 13.5, mut, anchor="middle"), a + (", " + b if b else ""))
 
     def stack(s):
         S = [("Machine learning", "Python, TensorFlow, scikit-learn"), ("Software", "TypeScript, React, Three.js"), ("Firmware", "C, C++, ESP32, nRF52840"), ("Digital logic", "Verilog, first design"), ("Quantum", "gates, still learning")]
         rel = [lambda x, y: 5 + 4 * math.sin(x / 2.6) * math.cos(y / 3.1), lambda x, y: 2 + 5 * ((x // 4 + y // 5) % 2), lambda x, y: 2 + 6 * (x % 5 == 2), lambda x, y: 2 + 7 * (x % 4 < 2 and y % 4 < 2), lambda x, y: 6 + 5 * math.sin(math.hypot(x - 9.5, y - 9.5) * 1.1)]
-        n = 20; u, cx, top, gap, tx = 4.6, 94, 104, 70, 200; k = u / 9.4; o = text(1, 34, "Skills", 34, s.ink, True)
+        n = 20; u, cx, top, gap, tx = 4.3, 88, 106, 72, 194; k = u / 9.4; o = text(1, 34, "Skills", 34, s.ink, True)
         for i in range(4, -1, -1):
             cy = top + i * gap
             for d in range(2 * n - 1):
@@ -109,7 +110,7 @@ class Theme:
                     if x == n - 1 or rel[i](x + 1, y) < H: o += f'<path fill="{mix(col, "#05070c", .5)}" d="M{num(X+u)} {num(Y)}l{num(-u)} {num(q)}v{num(e)}l{num(u)} {num(-q)}z"/>'
                     o += f'<path fill="{col}" d="M{num(X)} {num(Y-q)}l{num(u)} {num(q)}l{num(-u)} {num(q)}l{num(-u)} {num(-q)}z"/>'
         for i, (a, b) in enumerate(S): y = top + i * gap; o += text(tx, y + 2, a, 22, s.ink, True) + text(tx, y + 23, b, 13.5, s.mut)
-        s.save("stack", 420, 440, o, "Skills. " + ". ".join(f"{a}: {b}" for a, b in S))
+        s.save("stack", 434, 446, o, "Skills. " + ". ".join(f"{a}: {b}" for a, b in S))
 
     # ---------- parts redrawn every day ----------
     def wafer(s, cal, mob):
@@ -155,7 +156,7 @@ class Theme:
         T = "A year of commits"
         o += text(1, 34, T, 34, s.ink, True) + text(2, 61, "One column per day. Taller means more contributions.", 14.5, s.mut)
         for x, (a, b) in zip((1, 118, 264), stats): o += text(x, 410, str(a), 32, s.ink, True) + text(x + 1, 431, b, 13, s.mut)
-        s.save("commits", 420, 440, o, f"{T}: {stats[0][0]} contributions, longest streak {best} days", "@keyframes w{0%,8%,100%{opacity:0}3%{opacity:.75}}.w{opacity:0;animation:w 9s infinite}")
+        s.save("commits", 412, 446, o, f"{T}: {stats[0][0]} contributions, longest streak {best} days", "@keyframes w{0%,8%,100%{opacity:0}3%{opacity:.75}}.w{opacity:0;animation:w 9s infinite}")
 
 def streak(days):
     best = cur = end = 0
