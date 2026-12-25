@@ -42,7 +42,7 @@ I study electrical engineering and information technology at TUM in Munich. I wa
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-dpg-dark.svg"><img src="assets/award-dpg-light.svg" alt="DPG prize, physics"></picture><!--
 --><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-dmv-dark.svg"><img src="assets/award-dmv-light.svg" alt="DMV prize, mathematics"></picture><!--
 --><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-gdch-dark.svg"><img src="assets/award-gdch-light.svg" alt="GDCh prize, chemistry"></picture><!--
---><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-porsche-dark.svg"><img src="assets/award-porsche-light.svg" alt="Ferry-Porsche-Preis, award"></picture><!--
+--><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-porsche-dark.svg"><img src="assets/award-porsche-light.svg" alt="Ferry-Porsche-Preis, maths and STEM"></picture><!--
 --><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-efellows-dark.svg"><img src="assets/award-efellows-light.svg" alt="e-fellows, scholarship"></picture><!--
 --><picture><source media="(prefers-color-scheme: dark)" srcset="assets/award-abitur-dark.svg"><img src="assets/award-abitur-light.svg" alt="Abitur 1.4, top grade is 1.0"></picture></p>
 

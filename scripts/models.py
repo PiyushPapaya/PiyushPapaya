@@ -295,7 +295,7 @@ def a_abitur():
     for x0, x1, a, b in ((-6, -3, 0, 18), (-8, -6, 13, 16), (-1, 1, 0, 3), (3, 5, 5, 18), (3, 10, 5, 8), (7, 9, 0, 18)): m.box(x0, -1, z + a, x1, 1, z + b, "gold")
     return m
 AWARDS = [("dpg", "DPG prize", "physics", a_physics, 3.4), ("dmv", "DMV prize", "mathematics", a_maths, 3.4), ("gdch", "GDCh prize", "chemistry", a_chemistry, 3.4),
-          ("porsche", "Ferry-Porsche-Preis", "award", a_porsche, 1.9125), ("efellows", "e-fellows", "scholarship", a_scholar, 3.4), ("abitur", "Abitur 1.4", "top grade is 1.0", a_abitur, 3.4)]
+          ("porsche", "Ferry-Porsche-Preis", "maths and STEM", a_porsche, 1.9125), ("efellows", "e-fellows", "scholarship", a_scholar, 3.4), ("abitur", "Abitur 1.4", "top grade is 1.0", a_abitur, 3.4)]
 
 # ---------- outside engineering ----------
 def tennis():
