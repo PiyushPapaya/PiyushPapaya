@@ -100,13 +100,13 @@ SCENES = [("linear", "Linear regression", "exam scores", s_linear), ("logistic",
           ("svm", "SVM", "tumour cells", s_svm), ("xgboost", "XGBoost", "medical costs", s_xgboost), ("kmeans", "K-means", "mall customers", s_kmeans), ("mlp", "Neural network", "house prices", s_mlp),
           ("co2", "Time series", "CO2 since 1958", s_co2), ("sarimax", "SARIMAX", "US macro data", s_sarimax), ("mario", "Mario agent", "in progress", s_mario)]
 STEP = 24
-def landscape(row):
-    """Five scenes set into one rolling landscape with a road in front."""
-    m = Vox(); H = {}; ease = lambda t: (lambda q: q * q * (3 - 2 * q))(max(0, min(1, t)))
-    for a in range(-STEP - 2, STEP * 9 + 3):
+def landscape(scenes, row):
+    """Scenes set into one rolling landscape with a road in front."""
+    m = Vox(); H = {}; last = len(scenes) - 1; ease = lambda t: (lambda q: q * q * (3 - 2 * q))(max(0, min(1, t)))
+    for a in range(-STEP - 2, STEP * (2 * last + 1) + 3):
         for d in range(-46, 35):
             if (a + d) % 2: continue
-            x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(4, round(a / (2 * STEP)))); lx, ly = x - k * STEP, y + k * STEP
+            x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(last, round(a / (2 * STEP)))); lx, ly = x - k * STEP, y + k * STEP
             flat = ease((max(abs(lx + .5), abs(ly + .5)) - 11) / 7); p = a / 17 + row * 2.4
             hill = 5 + 4.5 * math.sin(p) + 3 * math.sin(d / 7 + p * 1.7) + 2 * math.sin(a / 6.1 - d / 5)
             H[x, y] = max(0, round(flat * max(0, hill) * (.78 if d < -8 else .8 if d < 6 else .3)))
@@ -115,10 +115,10 @@ def landscape(row):
         low = min(H.get((x + 1, y), -4), H.get((x, y + 1), -4))
         for z in range(min(low, h - 1), h): m.v[x, y, z] = "land"
     m.ground = H
-    for k in range(5): m.put(SCENES[row * 5 + k][3](), k * STEP, -k * STEP)
+    for k, scene in enumerate(scenes): m.put(scene[3](), k * STEP, -k * STEP)
     r = random.Random(row + 3)                               # a few loose trees on the hills
-    for _ in range(26):
-        a, d = r.randrange(-10, STEP * 8 + 10), r.randrange(-32, -14); x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(4, round(a / (2 * STEP))))
+    for _ in range(5 * last + 6):
+        a, d = r.randrange(-10, STEP * 2 * last + 10), r.randrange(-32, -14); x, y = (a + d) // 2, (d - a) // 2; k = max(0, min(last, round(a / (2 * STEP))))
         if (x, y) in H and max(abs(x - k * STEP), abs(y + k * STEP)) > 13:
             t = Vox(); tree(t, 0, 0, r.randrange(5, 8)); m.put(t, x, y, H[x, y])
     return m
@@ -340,4 +340,4 @@ def barbell():
             for b in range(-9, 10):
                 if 1.2 < math.hypot(a, b) <= R: m.box(x, 2 + a, 10 + b, x + 2, 3 + a, 11 + b, "body" if x in (5, 29) else "dark" if x in (7, 27) else "hot")
     return m
-HOBBIES = [("tennis", "Table tennis", "licensed coach, training most weeks", tennis, 2.5), ("chess", "Chess", "London System", chess, 2.5), ("strength", "Strength training", "", barbell, 3.5)]
+HOBBIES = [("tennis", "Table tennis", "licensed coach, training most weeks", tennis, 2.5), ("chess", "Chess", "", chess, 2.5), ("strength", "Strength training", "", barbell, 3.5)]
