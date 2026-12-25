@@ -92,7 +92,7 @@ class Theme:
         s.stack()
         s.save("background", 400, 100, text(1, 34, "Background", 34, ink, True) + para(2, 59, ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."], 15.5, mut), "Background. Prizes in physics, maths and chemistry, and olympiads in all three. CS50x.")
         for i, (k, a, b, f, u) in enumerate(M.AWARDS):
-            s.save("award-" + k, 141, 188, f().svg(70.5, 120, u * .84, s.skin(.03 + i * .16, .00265 * u, -.00118 * u, .00206 * u), 1, (0, 0, 0)) + text(70.5, 164, a, 15 if len(a) < 16 else 14.5, ink, anchor="middle") + text(70.5, 182, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
+            s.save("award-" + k, 141, 206, f().svg(70.5, 120, u * .84, s.skin(.03 + i * .16, .00265 * u, -.00118 * u, .00206 * u), 1, (0, 0, 0)) + text(70.5, 164, a, 15 if len(a) < 16 else 14.5, ink, anchor="middle") + text(70.5, 182, b, 13.5, mut, anchor="middle"), f"{a}, {b}")
         for i, (k, a, b, f, u) in enumerate(M.HOBBIES):
             s.save("hobby-" + k, 280, 226, f().svg(140, 90, u * .9, s.skin(.1 + i * .3, .011, .01, .012)) + text(140, 196, a, 20, ink, True, "middle") + text(140, 216, b, 13.5, mut, anchor="middle"), a + (", " + b if b else ""))
 
@@ -110,7 +110,7 @@ class Theme:
                     if x == n - 1 or rel[i](x + 1, y) < H: o += f'<path fill="{mix(col, "#05070c", .5)}" d="M{num(X+u)} {num(Y)}l{num(-u)} {num(q)}v{num(e)}l{num(u)} {num(-q)}z"/>'
                     o += f'<path fill="{col}" d="M{num(X)} {num(Y-q)}l{num(u)} {num(q)}l{num(-u)} {num(q)}l{num(-u)} {num(-q)}z"/>'
         for i, (a, b) in enumerate(S): y = top + i * gap; o += text(tx, y + 2, a, 22, s.ink, True) + text(tx, y + 23, b, 13.5, s.mut)
-        s.save("stack", 434, 446, o, "Skills. " + ". ".join(f"{a}: {b}" for a, b in S))
+        s.save("stack", 434, 474, o, "Skills. " + ". ".join(f"{a}: {b}" for a, b in S))
 
     # ---------- parts redrawn every day ----------
     def wafer(s, cal, mob):
