@@ -45,7 +45,7 @@ I study electrical engineering and information technology at TUM in Munich. I wa
 
 <br><br>
 
-<p><a href="https://github.com/PiyushPapaya/tt-mac-unit"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/silicon-m-dark.svg" width="100%"><source media="(max-width: 1011px)" srcset="assets/silicon-m-light.svg" width="100%"><source media="(prefers-color-scheme: dark)" srcset="assets/silicon-dark.svg"><img src="assets/silicon-light.svg" alt="Next: my own silicon. A multiply-accumulate unit, the basic cell of AI chips, for Tiny Tapeout. Still on the drawing board."></picture></a></p>
+<p><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/silicon-m-dark.svg" width="100%"><source media="(max-width: 1011px)" srcset="assets/silicon-m-light.svg" width="100%"><source media="(prefers-color-scheme: dark)" srcset="assets/silicon-dark.svg"><img src="assets/silicon-light.svg" alt="Next: my own silicon. A multiply-accumulate unit, the basic cell of AI chips, for Tiny Tapeout. Still on the drawing board."></picture></p>
 
 <br><br>
 
