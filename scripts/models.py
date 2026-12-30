@@ -232,6 +232,41 @@ def desk():
     m.box(4, 18, 15, 8, 22, 20, "d2"); m.box(5, 19, 19, 7, 21, 20, "dark"); m.box(8, 19, 16, 10, 21, 18, "d2")
     m.box(3, 5, 15, 10, 13, 17, "leaf"); m.box(5, 7, 17, 8, 10, 18, "dark"); m.box(4, 11, 17, 5, 12, 18, "gold"); m.box(8, 11, 17, 9, 12, 18, "gold")
     return m
+def notebook():      # OneNote: an open notebook page, half typed, half written in ink, with the pen still on it
+    m = Vox(); m.box(-3, -5, 0, 47, 22, 1, "plate"); m.box(0, 0, 1, 40, 3, 42, "d2"); m.box(3, 3, 2, 39, 4, 41, "paper")
+    for i, c in enumerate(("hot", "gold", "d0", "leaf")): m.box(40, 0, 33 - i * 8, 43, 3, 39 - i * 8, c)
+    for z in range(4, 40, 4): m.box(0, 3, z, 3, 4, z + 2, "rim")
+    m.box(6, 4, 36, 22, 5, 38, "night")
+    for i, w in enumerate((29, 25)): m.box(6, 4, 32 - i * 3, 6 + w, 5, 33 - i * 3, "rim")
+    m.box(7, 4, 6, 8, 5, 25, "night"); m.box(6, 4, 14, 36, 5, 15, "night"); pz = None    # axes, then a damped wave in ink
+    for x in range(8, 33):
+        z = round(14 + 9.5 * math.exp(-(x - 8) / 22) * math.sin((x - 8) / 3.1)); m.box(x, 4, min(z, pz or z), x + 1, 5, max(z, pz or z) + 1, "d2"); pz = z
+    for t in range(20): m.box(32 + t // 4, 5 + t // 2, pz + t, 34 + t // 4, 7 + t // 2, pz + t + 1, "dark" if t < 2 else "gold" if t < 16 else "hot")
+    return m
+def oled():          # the display on a breadboard, with one of the example animations: two robot eyes
+    m = Vox(); m.box(-4, -5, 0, 46, 27, 1, "plate"); m.box(0, 0, 1, 42, 23, 4, "paper"); m.box(0, 11, 4, 42, 12, 5, "rim")
+    for x in range(2, 41, 2):
+        for y in (14, 16, 18, 20): m.v[x, y, 3] = "dark"
+    m.box(5, 4, 4, 37, 6, 34, "d0"); m.box(6, 6, 9, 36, 7, 29, "dark")
+    for x in (6, 34): m.box(x, 6, 31, x + 2, 7, 33, "gold")
+    for k in range(4): m.box(16 + k * 3, 6, 5, 17 + k * 3, 7, 8, "gold")
+    for x in (10, 24):
+        m.box(x, 6, 13, x + 8, 7, 25, "glow"); m.cut(x, 6, 13, x + 1, 7, 14); m.box(x + 4, 6, 17, x + 7, 7, 21, "dark")
+        for a, b in ((x, 13), (x + 7, 13), (x, 24), (x + 7, 24)): m.v[a, 6, b] = "dark"
+    m.box(8, 14, 4, 30, 21, 6, "board"); m.box(12, 16, 6, 18, 20, 7, "rim"); m.box(21, 16, 6, 25, 19, 7, "dark"); m.box(28, 16, 5, 32, 19, 7, "rim")
+    for k, c in enumerate(("hot", "gold", "leaf", "d2")):
+        for y in range(7, 15): m.v[16 + k * 3, y, 5 + round(3 * math.sin((y - 6) * math.pi / 9))] = c
+    return m
+def charts():        # Vizor: a table in front, and the chart it turns into behind it
+    m = Vox(); m.box(-4, -5, 0, 44, 32, 1, "plate"); m.box(0, 0, 1, 40, 2, 36, "ring"); m.box(1, 2, 2, 39, 3, 35, "dark"); pz = None
+    for i, h in enumerate((8, 13, 11, 18, 16, 24)): m.box(3 + i * 6, 3, 3, 7 + i * 6, 7, 3 + h, ("d0", "d1", "d2", "body", "gold", "hot")[i])
+    for x in range(4, 36): z = round(15 + (x - 4) * .5 + 1.6 * math.sin(x * .7)); m.box(x, 3, min(z, pz or z), x + 1, 4, max(z, pz or z) + 1, "glow"); pz = z
+    m.box(2, 13, 1, 38, 29, 2, "paper"); m.box(2, 13, 2, 38, 16, 3, "leaf")
+    for x in range(2, 39, 9): m.box(min(x, 37), 13, 2, min(x, 37) + 1, 29, 3, "rim")
+    for y in (19, 22, 25, 28): m.box(2, y, 2, 38, y + 1, 3, "rim")
+    for i in range(4):
+        for j in range(4): m.box(4 + i * 9, 17 + j * 3, 2, 7 + i * 9 + (i * 3 + j) % 4, 18 + j * 3, 3, "night")
+    return m
 
 # ---------- awards: a sculpture on a plinth, 18x18 cells ----------
 def plinth(h, n=9):

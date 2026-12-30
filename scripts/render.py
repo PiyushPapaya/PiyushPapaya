@@ -65,16 +65,19 @@ class Theme:
         h = M.hand(); sk = s.skin(.06, .009, .009, .016)
         s.save("cheirograph", W, 284, h.svg(600, 133, 4, sk, 1.1) + text(1, 36, "Cheirograph", 36, ink, True) + para(2, 68, A, 16, ink) + para(2, 206, B, 14.5, mut), alt)
         s.save("cheirograph-m", MW, 420, h.svg(200, 226, 3.4, sk, 1.1) + text(1, 36, "Cheirograph", 38, ink, True) + para(2, 68, A, 17, ink) + para(2, 364, B, 16, mut), alt)
-        for k, name, m, u, d, ph in (("iris", "Iris", M.iris(), 2.05, ["Checks that you stay on task. Hands,", "eyes and lips control Windows."], .42),
-                                  ("respec", "ReSpec", M.car(), 1.95, ["Ranks 3,610 customer comments for", "the BMW 5 Series. 24 h team hackathon."], .02),
-                                  ("usage", "Claude Usage Display", M.display(), 2.7, ["A desk gadget for my token usage", "and the time until the limit resets."], .3),
-                                  ("quantum", "Quantum Gates", M.bloch(), 2.25, ["Grover's search algorithm, visible", "on a Bloch sphere in the browser."], .55),
+        for k, name, m, u, d, ph in (("onenote", "OneNote MCP", M.notebook(), 2.2, ["Lets Claude read my handwritten notes", "and write back in real ink."], .85),
                                   ("chipr", "Chipr", M.chip(), 2.15, ["Turns a sensor datasheet into a", "register map and a C driver."], .12),
+                                  ("respec", "ReSpec", M.car(), 1.95, ["Ranks 3,610 customer comments for", "the BMW 5 Series. 24 h team hackathon."], .02),
+                                  ("quantum", "Quantum Gates", M.bloch(), 2.25, ["Grover's search, step by step, and a", "simulator for your own circuits."], .55),
+                                  ("usage", "Claude Usage Display", M.display(), 2.7, ["A desk gadget for my token usage", "and the time until the limit resets."], .3),
+                                  ("oled", "OLED Display Studio", M.oled(), 2.3, ["Draw animations in the browser and", "send them to an Arduino display."], .4),
+                                  ("iris", "Iris", M.iris(), 2.05, ["Checks that you stay on task. Hands,", "eyes and lips control Windows."], .42),
+                                  ("vizor", "Vizor", M.charts(), 2.2, ["Drop in a CSV and get a chart.", "No account needed."], .2),
                                   ("workbench", "The Workbench", M.desk(), 2.35, ["My portfolio: an electronics desk", "in 3D that you can walk up to."], .7)):
             s.save(k, 280, 282, m.svg(138, 97, u, s.skin(ph, .011, .01, .011)) + text(1, 216, name, 22, ink, True) + para(1, 239, d, 13.5, mut), name + ": " + " ".join(d))
             s.card(k, m, u * .74, s.skin(ph, .011, .01, .011), name, " ".join(d))
         s.title("projects", "Projects"); s.title("outside", "Outside engineering")
-        s.title("models", "Models I trained", ["Each scene shows what the model learned from. Oldest first."], ["Each scene shows what the model", "learned from. Oldest first."])
+        s.title("models", "Models I trained", ["Each scene shows what the model learned from. Oldest first.", "In 2026 I went back and checked all nine results."], ["Each scene shows what the model", "learned from. Oldest first. In 2026 I", "went back and checked all nine results."])
         s.title("background", "Background", ["Prizes in physics, maths and chemistry,", "and olympiads in all three. CS50x."])
         s.scenes(5, 168, 264, 124, 15.5, "", .42); s.scenes(2, 160, 240, 118, 15, "-m", .17)
         self_ = ["A multiply-accumulate unit, the basic cell of AI chips,", "for Tiny Tapeout. Still on the drawing board."]
@@ -112,7 +115,7 @@ class Theme:
                 x0 = k * w; s.save(f"ml-{key}{suffix}", w, h, f'<g transform="translate({-x0} 0)">{m.svg(w / 2, cy, w / 48, sk, 1, (0, 0, 0), (x0, x0 + w))}</g>' + text(w / 2, cy + w * .565, a, size, s.ink, anchor="middle") + text(w / 2, cy + w * .565 + 18, b, 13.5, s.mut, anchor="middle"), f"{a}, {b}")
 
     def stack(s, mob):
-        S = [("Machine learning", "Python, TensorFlow, scikit-learn"), ("Software", "TypeScript, React, Three.js"), ("Firmware", "C, C++, ESP32, nRF52840"), ("Digital logic", "Verilog, first design"), ("Quantum", "gates, still learning")]
+        S = [("Machine learning", "Python, TensorFlow, scikit-learn"), ("Software", "TypeScript, React, Three.js"), ("Firmware", "C, C++, ESP32, nRF52840"), ("Digital logic", "Verilog, just started"), ("Quantum", "gates, still learning")]
         rel = [lambda x, y: 5 + 4 * math.sin(x / 2.6) * math.cos(y / 3.1), lambda x, y: 2 + 5 * ((x // 4 + y // 5) % 2), lambda x, y: 2 + 6 * (x % 5 == 2), lambda x, y: 2 + 7 * (x % 4 < 2 and y % 4 < 2), lambda x, y: 6 + 5 * math.sin(math.hypot(x - 9.5, y - 9.5) * 1.1)]
         n = 20; u, cx, top, gap, tx = (3.3, 68, 86, 60, 147) if mob else (4.3, 88, 106, 72, 194); k = u / 9.4; o = text(1, 30, "Skills", 31, s.ink, True) if mob else text(1, 34, "Skills", 34, s.ink, True)
         for i in range(4, -1, -1):
