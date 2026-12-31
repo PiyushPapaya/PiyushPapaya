@@ -66,7 +66,7 @@ class Theme:
         s.save("cheirograph", W, 284, h.svg(600, 133, 4, sk, 1.1) + text(1, 36, "Cheirograph", 36, ink, True) + para(2, 68, A, 16, ink) + para(2, 206, B, 14.5, mut), alt)
         s.save("cheirograph-m", MW, 420, h.svg(200, 226, 3.4, sk, 1.1) + text(1, 36, "Cheirograph", 38, ink, True) + para(2, 68, A, 17, ink) + para(2, 364, B, 16, mut), alt)
         for k, name, m, u, d, ph in (("onenote", "OneNote MCP", M.notebook(), 2.2, ["Lets Claude read my handwritten notes", "and write back in real ink."], .85),
-                                  ("chipr", "Chipr", M.chip(), 2.15, ["Turns a sensor datasheet into a", "register map and a C driver."], .12),
+                                  ("ackbit", "Ackbit", M.chip(), 2.15, ["Turns a sensor datasheet into a", "register map and a C driver."], .12),
                                   ("respec", "ReSpec", M.car(), 1.95, ["Ranks 3,610 customer comments for", "the BMW 5 Series. 24 h team hackathon."], .02),
                                   ("quantum", "Quantum Gates", M.bloch(), 2.25, ["Grover's search, step by step, and a", "simulator for your own circuits."], .55),
                                   ("usage", "Claude Usage Display", M.display(), 2.7, ["A desk gadget for my token usage", "and the time until the limit resets."], .3),
